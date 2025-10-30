@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ingredient List Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    input, button {
+      padding: 8px;
+      margin-right: 5px;
+    }
+    ul {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Ingredient List Generator</h2>
+  <input type="text" id="ingredientInput" placeholder="Enter ingredient">
+  <button onclick="addIngredient()">Add</button>
+  <ul id="ingredientList"></ul>
+
+  <script>
+    function addIngredient() {
+      const input = document.getElementById('ingredientInput');
+      const ingredient = input.value.trim();
+
+      if (ingredient !== '') {
+        const list = document.getElementById('ingredientList');
+        const listItem = document.createElement('li');
+        listItem.textContent = ingredient;
+        list.appendChild(listItem);
+        input.value = '';
+      }
+    }
+  </script>
+</body>
+</html>

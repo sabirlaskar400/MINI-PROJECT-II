@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Submitted Cocktails</title>
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="cocktail.css" />
+</head>
+<body>
+
+    
+   <nav>
+      <div class="nav-left">Cocktail Bar</div>
+
+      <div class="nav-center">
+         <a href="#home">Home</a>
+         <a href="#menu">Menu</a>
+         <a href="#cocktails">Cocktails</a>
+         <a href="#contact">Contact</a>
+      </div>
+
+      <div class="nav-search">
+         <input type="text" placeholder="Search...">
+         <button><span class="material-symbols-outlined">
+search
+</span></a></button>
+      </div>
+
+      <div class="nav-right">
+         <a href="#login">Login</a>
+         <a href="#signup">Signup</a>
+      </div>
+   </nav>
+   <div class="user-continer">
+      <section class="form-section">
+    <h2>Submit Your Cocktail Recipe</h2>
+    <form id="cocktailForm">
+      <input type="text" id="cocktailName" placeholder="Cocktail Name" required />
+      <textarea id="ingredients" placeholder="Ingredients (comma separated)" required></textarea>
+      <input type="url" id="imageURL" placeholder="Image URL (optional)" />
+      <button type="submit">Submit Recipe</button>
+    </form>
+  </section>
+   </div>
+
+  <section class="recipe-container" id="recipeContainer">
+    <!-- User-submitted recipe cards will appear here -->
+  </section>
+
+ <!-- <script>
+    const form = document.getElementById('cocktailForm');
+const container = document.getElementById('recipeContainer');
+
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
+
+  const name = document.getElementById('cocktailName').value;
+  const ingredients = document.getElementById('ingredients').value.split(',');
+  const imageURL = document.getElementById('imageURL').value || 'https://via.placeholder.com/350x250.png?text=Cocktail+Image';
+
+  const card = document.createElement('div');
+  card.className = 'cards';
+
+  card.innerHTML = `
+    <div class="images">
+      <img src="${imageURL}" alt="${name}">
+    </div>
+    <div class="description">
+      <div class="title">
+        <h1>${name}</h1>
+      </div>
+      <div class="content">
+        <h2>Ingredients</h2>
+        <ul><b>${ingredients.map(ing => `<li>${ing.trim()}</li>`).join('')}</b></ul>
+        <button id="buttons">Click me</button>
+      </div>
+    </div>
+  `;
+
+  container.prepend(card);
+  form.reset();
+});
+
+ </script> -->
+</body>
+</html>
